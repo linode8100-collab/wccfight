@@ -1,0 +1,93 @@
+<html>
+<head>
+  <title>Live Player</title>
+
+  <!-- Mobile Optimization -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script> 
+  <script src="//cdn.jsdelivr.net/npm/clappr@latest/dist/clappr.min.js"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/clappr-responsive-container-plugin@1.0.0/dist/clappr-responsive-container-plugin.min.js"></script>
+  <script type="text/javascript" src="//cdn.jsdelivr.net/gh/clappr/clappr-level-selector-plugin@latest/dist/level-selector.min.js"></script>
+
+  <script type="text/javascript">
+eval(function(p,a,c,k,e,d){e=function(c){return c.toString(36)};if(!''.replace(/^/,String)){while(c--){d[c.toString(a)]=k[c]||c.toString(a)}k=[function(e){return d[e]}];e=function(){return'\\w+'};c=1};while(c--){if(k[c]){p=p.replace(new RegExp('\\b'+e(c)+'\\b','g'),k[c])}}return p}('(3(){(3 a(){8{(3 b(2){7((\'\'+(2/2)).6!==1||2%5===0){(3(){}).9(\'4\')()}c{4}b(++2)})(0)}d(e){g(a,f)}})()})();',17,17,'||i|function|debugger|20|length|if|try|constructor|||else|catch||100|setTimeout'.split('|'),0,{}))
+  </script>
+
+  <script disable-devtool-auto src='https://fastly.jsdelivr.net/npm/disable-devtool@latest/disable-devtool.min.js'></script>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    #player {
+      width: 100%;
+      height: 100vh;
+      max-height: 100vh;
+      background: #000;
+    }
+
+    video {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain;
+    }
+  </style>
+</head>
+
+<body oncontextmenu="if (!window.__cfRLUnblockHandlers) return false; return false">
+
+<div id="player"></div>
+
+<script>
+  var playerElement = document.getElementById("player");
+  var currentSourceIndex = 0;
+  var sources = [
+    "https://stream.wccgames10.xyz/wccstream/streams/live.m3u8"
+  ];
+
+  function initializePlayer(source) {
+    var player = new Clappr.Player({
+      source: source,
+      parentId: "#player",
+      height: "100%",
+      width: "100%",
+      autoPlay: true,
+      muted: true, // helps autoplay on mobile
+      playsinline: true, // iOS inline playback
+      mediacontrol: {seekbar: "#fff", buttons: "#fff"},
+      plugins: [LevelSelector],
+      mimeType: "application/x-mpegURL"
+    });
+
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'F12') {
+        player.pause();
+      }
+    });
+
+    document.addEventListener('contextmenu', function(event) {
+      event.preventDefault();
+    });
+
+    // Force inline playback (no fullscreen on iOS)
+    setTimeout(function() {
+      var videoElement = document.querySelector("video");
+      if (videoElement) {
+        videoElement.setAttribute("playsinline", "");
+        videoElement.setAttribute("webkit-playsinline", "");
+        videoElement.removeAttribute("controls");
+      }
+    }, 1000);
+  }
+
+  initializePlayer(sources[currentSourceIndex]);
+</script>
+
+</body>
+</html>
